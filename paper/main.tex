@@ -1,0 +1,375 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ket}[1]{\lvert #1 \rangle}
+\newcommand{\bra}[1]{\langle #1 \rvert}
+\newcommand{\braket}[2]{\langle #1 \vert #2 \rangle}
+\newcommand{\ketbra}[2]{\lvert #1 \rangle\langle #2 \rvert}
+\newcommand{\calW}{\mathcal{W}}
+\newcommand{\calG}{\mathcal{G}}
+
+\title{\textbf{Sporadic Conway--Golay Exclusion Cascades, Self-Dual Higman--Sims Antidistinguishability, Universal SRG-Complement Saturation, Non-Divisor Stabilizer Magic Necessity, and Prime-Dimension $-2$ Weyl--Heisenberg Integrality Gaps}}
+\author{Lluis Eriksson\\
+\small\texttt{editor@airr.science}}
+\date{December 8, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve central structural questions at the interface of sporadic equiangular tight frames (ETFs), strongly regular graphs (SRGs), quantum stabilizer magic, and non-commutative Weyl--Heisenberg uncertainty in conclusive $k$-exclusion ($k$-antidistinguishability), directly addressing Open Problems~8.1--8.3 of \cite{Eriksson2026EtfMagic}.
+First, starting from the extended binary Golay code $\calG_{24}$ and the type-$3$ Leech vector $v_0 = (5, 1^{23}) \in \Lambda_{24}$, we give a completely explicit pure-integer construction of Conway's sporadic $\mathrm{ETF}(276, 23)$ ($\alpha = \frac{1}{5}$) and prove exact Samuelson-ceiling saturation across its first two sporadic levels: an exact two-orbit integer $176$-exclusion POVM ($4 W_{23} + W_{4048}$ summing to $43{,}200\,P_{v_0^\perp}$) saturates $k_{\mathrm{Sam}}(276, 23) = 176$ with complementary $100$-vector graph isomorphic to the Higman--Sims graph $\mathrm{SRG}(100, 22, 0, 6)$; slicing to $\mathrm{ETF}(176, 22)$ reveals \emph{exact self-dual $126$-antidistinguishability} via $176$ projected integer normals forming an isomorphic $\mathrm{ETF}(176, 22)$ ($\sum n_i n_i^T = 640\,P_{S_{22}}$) whose $50$-vector complement is the Hoffman--Singleton graph $\mathrm{SRG}(50, 7, 0, 1)$; and projecting the remaining $175$ duals onto $S_{21}$ yields an exact $175$-outcome $90$-exclusion POVM on $\mathrm{ETF}(126, 21)$, establishing $90 \le k_{\max}(\mathrm{ETF}_{126, 21}) < 96$ (strictly below $k_{\mathrm{Sam}} = 96$ via sub-ETF rigidity and non-existence of real $\mathrm{ETF}(96, 20)$ \cite{AzarijaMarc2020}).
+Second, we prove a universal SRG-complement saturation theorem for any real $(n, d)$ ETF with rational Welch angle $\alpha = 1/q$ and pole offset $t = q^2 - d$: any constant-overlap saturating hyperplane forces a regular complement graph $\Gamma_U$ of order $m = \frac{q^2(q^2 - 1)}{t(t + 1)}$, exact degree $\kappa(q, t) = \frac{(q-1)(q(q+1)(q-t-1) + t(t+1))}{2t(t+1)}$, and spectrum $\bigl(\kappa^1, (\frac{q-1}{2})^{m-d}, (-s)^{d-1}\bigr)$, simultaneously recovering $\overline{K}_6$, $6K_2$, $\overline{K}_{20}$, $10K_3$, Hoffman--Singleton, and Higman--Sims while yielding the direct negative common-neighbor obstruction $\lambda(3, 1) = -2 < 0$ at $(q = 3, d = 8)$.
+Third, auditing the $64$-state Hoggar SIC in $\C^8$ over exact $\Q(i)$, we prove an exact dichotomy across all $1{,}080$ $3$-qubit stabilizer states—precisely $504 = 63 \times 8$ annihilate $24$ Hoggar states (forming $63$ complete orthonormal-basis $24$-exclusion POVMs with non-flat Gram spectrum $(4^4, (\frac{8}{3})^3, 0^{17})$) and $576$ annihilate $0$—together with $2$-transitive Bargmann balance $(n_{+1}, n_{-1}, n_{+i}, n_{-i}) = (24, 6, 16, 16)$.
+Fourth, resolving the non-divisor magic dichotomy, we prove that every bipartite stabilizer state in $\C^d \otimes \C^d$ has Schmidt rank $r \mid d$—making strictly positive non-local $2$-R\'enyi magic $M_2(\ket{\Psi}) > 0$ universally unavoidable for every non-divisor rank $r \nmid d$—prove the exact $1$-bit identity $M_2(\ket{\Psi_{d,2}}) = 1$ for all $d \ge 3$ (versus $0$ at $d = 2$), and establish an infinite family of strict $-2$ integrality gaps $k_{\max}(p, p - 3) = p^2 - 4 < p^2 - 2 = \lfloor p^2 - p/(p-3)\rfloor$ for every prime $p \ge 7$.
+All core algebraic, combinatorial, and exact-arithmetic claims are backed by 32 zero-import Lean~4.36.0 theorems (zero unfinished placeholders, zero \texttt{Classical.choice}), 16 AST-audited zero-float exact-$\Q$ checks, and 34 adversarial \texttt{pytest} tests.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Conclusive $k$-exclusion ($k$-antidistinguishability) asks for the largest integer $k$ such that a single quantum measurement (POVM) $\{E_T\}_{T \in \binom{[n]}{k}}$ eliminates $k$ states or channels from an $n$-element family with zero error \cite{CavesFuchsSchack2002,Eriksson2026ChannelExclusion,Eriksson2026EtfMagic}. In \cite{Eriksson2026EtfMagic}, we proved that every $(n, d)$ real or complex equiangular tight frame (ETF) with Welch constant $\alpha^2 = \frac{n-d}{d(n-1)}$ obeys the universal Samuelson ceiling
+\begin{equation}
+\label{eq:ksam-recall}
+  k_{\max}(\mathrm{ETF}_{n,d}) \;\le\; k_{\mathrm{Sam}}(n, d) \;:=\; \frac{n(d - 1)^2}{n + d^2 - 2d},
+\end{equation}
+and that for $d \ge 3$, exact saturation $k = k_{\mathrm{Sam}}(n, d)$ holds \emph{if and only if} every annihilated $k$-subset forms a $(k, d - 1)$ hyperplane sub-ETF sharing the parent Welch angle $\alpha$ whose unit-normal projectors positively span $I_d$. Iterating $(n, d) \mapsto (k_{\mathrm{Sam}}(n, d), d - 1)$ traces the Welch hyperbola $n(d, \alpha) = \frac{d(1-\alpha^2)}{1 - d\alpha^2}$ ($d < 1/\alpha^2$). While \cite{Eriksson2026EtfMagic} constructed exact saturations along $\alpha = \frac{1}{2}$ (Hesse--Trine) and $\alpha = \frac{1}{3}$ ($\mathrm{ETF}(28,7) \to \mathrm{ETF}(16,6) \to \mathrm{ETF}(10,5)$), three deep open problems were left behind: (i) whether the sporadic $\alpha = \frac{1}{5}$ Conway--Higman--Sims tower saturates $k_{\mathrm{Sam}}$, (ii) the exact hyperplane geometry of the $64$-state Hoggar SIC in $\C^8$, and (iii) the interplay between non-local stabilizer magic $M_2$ and non-divisor Schmidt-rank Weyl--Heisenberg integrality gaps.
+
+The present work addresses all three open problems through four self-contained theorems:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Sporadic Conway--Golay exclusion cascade and self-dual $\mathrm{ETF}(176, 22)$ (Theorem~\ref{thm:conway-golay}).}
+  Using solely the extended binary Golay code $\calG_{24}$ \cite{Conway1969,ConwaySloane1999} and minimal vectors of the Leech lattice $\Lambda_{24}$ of inner product $24$ or $16$ with $v_0 = (5, 1^{23})$, we build Conway's $\mathrm{ETF}(276, 23)$ \cite{GoethalsSeidel1975} in pure integers, exhibit an explicit two-orbit integer $176$-exclusion POVM ($4 W_{23} + W_{4048}$, $4{,}071$ effects) leaving the Higman--Sims graph $\mathrm{SRG}(100, 22, 0, 6)$ \cite{HigmanSims1968}, prove that Higman--Sims $\mathrm{ETF}(176, 22)$ is \emph{self-dual} under $126$-antidistinguishability with $50$-complement equal to the Hoffman--Singleton graph $\mathrm{SRG}(50, 7, 0, 1)$ \cite{HoffmanSingleton1960}, and construct an exact $175$-outcome $90$-exclusion POVM on $\mathrm{ETF}(126, 21)$ proving $90 \le k_{\max}(\mathrm{ETF}_{126, 21}) < 96$.
+
+  \item \textbf{Universal SRG-complement saturation theorem (Theorem~\ref{thm:srg-complement}).}
+  We prove that whenever a saturating hyperplane $\ket{\eta}^\perp$ of a real $(n, d)$ ETF ($\alpha = 1/q$, $t := q^2 - d$) has constant overlap $|\braket{\eta}{\psi_j}| = \beta$ on its $m = n - k_{\mathrm{Sam}}$ complementary vectors, the oriented negative-overlap graph $\Gamma_U$ is \emph{automatically} regular with exact degree $\kappa(q, t)$, eigenvalues $\bigl(\kappa^1, (\frac{q-1}{2})^{m-d}, (-s)^{d-1}\bigr)$, and (for $1 \le t \le q - 2$) strongly regular parameters $\mu = \kappa - rs$ and $\lambda = \mu + r - s$. This single closed-form law unifies $\overline{K}_6$, $6K_2$, $\overline{K}_{20}$, $10K_3$, Hoffman--Singleton, and Higman--Sims, and yields the direct obstruction $\lambda(3, 1) = -2 < 0$ at $(q = 3, d = 8)$.
+
+  \item \textbf{Hoggar SIC $504$-stabilizer dichotomy and Bargmann invariants (Theorem~\ref{thm:hoggar-504}).}
+  Working in exact Gaussian integers $\Q(i)$ on the canonical $64$-state Hoggar SIC \cite{Hoggar1998,Stacey2016}, we classify all $1{,}080$ $3$-qubit stabilizer states into exactly $504 = 63 \times 8$ states annihilating $24$ Hoggar lines ($63$ complete orthonormal bases) and $576$ states annihilating $0$, derive the exact non-flat minimal polynomial $G_{24}(G_{24} - \frac{8}{3}I)(G_{24} - 4I) = 0$ of every $24$-slice, and establish $2$-transitive Bargmann balance $(24, 6, 16, 16)$ across all $63$ pairs $(0, j)$.
+
+  \item \textbf{Non-divisor magic necessity, exact $1$-bit law, and prime $-2$ gaps (Theorem~\ref{thm:magic-gaps}).}
+  While $2$-R\'enyi stabilizer entropy $M_2$ \cite{LeoneOlivieroHamma2022} is a strict anti-resource for unassisted Weyl--Heisenberg exclusion \cite{Eriksson2026EtfMagic}, we prove that every bipartite pure stabilizer state in $\C^d \otimes \C^d$ has Schmidt rank $r \mid d$, forcing $M_2(\ket{\Psi}) > 0$ universally for every non-divisor rank $r \nmid d$. For the rank-$2$ palindromic $q$-binomial probe $\ket{\Psi_{d,2}}$, we prove $M_2(\ket{\Psi_{d,2}}) = 1$ bit identically for all $d \ge 3$ (versus $0$ at $d = 2$). Finally, combining the prime-$p$ $3$-term operator-rank floor $\rank(M) \ge p - 2$ with $q$-binomial achievability yields an infinite family of strict $-2$ integrality gaps $k_{\max}(p, p - 3) = p^2 - 4 < p^2 - 2 = \lfloor p^2 - p/(p-3)\rfloor$ for every prime $p \ge 7$.
+\end{enumerate}
+
+\section{Preliminaries}
+\label{sec:prelim}
+
+For an ensemble of $n$ unit vectors $\mathcal{E} = \{\ket{\psi_1}, \dots, \ket{\psi_n}\} \subset \F^d$ ($\F \in \{\R, \C\}$, $n > d \ge 2$), exact $k$-antidistinguishability holds if there exist positive semidefinite operators $\{E_T\}_{T \in \binom{[n]}{k}}$ summing to $I_d$ such that $\Tr(E_T \ketbra{\psi_i}{\psi_i}) = 0$ for all $i \in T$. When $\mathcal{E}$ is an $(n, d)$ ETF, $\sum_{i=1}^n \ketbra{\psi_i}{\psi_i} = \frac{n}{d}I_d$ and $|\braket{\psi_i}{\psi_j}| = \alpha = \sqrt{\frac{n-d}{d(n-1)}}$ ($i \neq j$). If $T \in \binom{[n]}{k}$ saturates $k = k_{\mathrm{Sam}}(n, d)$ with unit hyperplane normal $\ket{\eta}$ ($G_T \ket{\eta} = 0$), then by \cite[Theorem~3.1(b)]{Eriksson2026EtfMagic} $G_T = \frac{k}{d-1}(I_d - \ketbra{\eta}{\eta})$, so the complementary Gram operator $G_U := \sum_{j \in U} \ketbra{\psi_j}{\psi_j}$ ($U := [n] \setminus T$, $|U| = m := n - k$) satisfies
+\begin{equation}
+\label{eq:complement-gram-op}
+  G_U \;=\; \frac{n}{d} I_d - G_T \;=\; \left(\frac{n}{d} - \frac{k}{d - 1}\right) I_d + \frac{k}{d - 1}\ketbra{\eta}{\eta}.
+\end{equation}
+A strongly regular graph $\mathrm{SRG}(m, \kappa, \lambda, \mu)$ is a $\kappa$-regular $m$-vertex simple graph (neither complete nor empty) in which every pair of adjacent vertices shares $\lambda$ common neighbors and every pair of distinct non-adjacent vertices shares $\mu$ common neighbors \cite{BrouwerHaemers2012}; its adjacency matrix $A$ satisfies $A^2 + (\mu - \lambda)A + (\mu - \kappa)I_m = \mu J_m$ and has eigenvalues $\kappa$ (multiplicity $1$ on $\mathbf{1}$), $r \ge 0$, and $-s \le -1$ obeying $\mu = \kappa - rs$ and $\lambda = \mu + r - s$.
+
+For the $d^2$ Weyl--Heisenberg unitaries $\calW_d = \{W_{a,b} := X^a Z^b : (a, b) \in \Z_d^2\}$ ($X\ket{j} = \ket{j+1 \bmod d}$, $Z\ket{j} = e^{2\pi i j/d}\ket{j}$), the bipartite $2$-R\'enyi stabilizer entropy of a pure state $\ket{\Psi} \in \C^d \otimes \C^d$ is
+\begin{equation}
+\label{eq:bipartite-m2}
+  M_2(\ket{\Psi}) \;:=\; -\log_2\!\left(\frac{1}{d^2}\sum_{u, v \in \Z_d^2} |\bra{\Psi} W_u \otimes W_v \ket{\Psi}|^4\right) \;\ge\; 0,
+\end{equation}
+with $M_2(\ket{\Psi}) = 0$ if and only if $|\bra{\Psi} W_u \otimes W_v \ket{\Psi}|^2 \in \{0, 1\}$ for every $(u, v) \in \Z_d^4$ (since $\sum_{u,v} |\bra{\Psi} W_u \otimes W_v \ket{\Psi}|^2 = d^2$ by completeness of the orthogonal basis $\{W_u \otimes W_v\}$).
+
+\section{The Sporadic \texorpdfstring{$\alpha = 1/5$}{alpha = 1/5} Conway--Golay Cascade and Self-Dual \texorpdfstring{$\mathrm{ETF}(176, 22)$}{ETF(176, 22)}}
+\label{sec:conway}
+
+Let $Q_{11} := \{1, 3, 4, 5, 9\} \subset \Z_{11}$ be the nonzero quadratic residues modulo $11$ and $N_{11} := \Z_{11} \setminus Q_{11} = \{0, 2, 6, 7, 8, 10\}$. Define the $12 \times 12$ binary matrix $B$ by $B_{0,0} = 0$, $B_{0,j} = B_{j,0} = 1$ ($1 \le j \le 11$), and $B_{i+1, j+1} = \mathbf{1}_{(j - i) \bmod 11 \in N_{11}}$ ($0 \le i, j \le 10$). The row space over $\F_2$ of $[I_{12} \mid B]$ is the extended binary Golay code $\calG_{24}$ of length $24$, dimension $12$, and weight enumerator $1 + 759 x^8 + 2576 x^{12} + 759 x^{16} + x^{24}$ \cite{ConwaySloane1999}. Its $759$ octads (weight-$8$ codewords) form the Steiner system $S(5, 8, 24)$, splitting into $253$ octads $\mathcal{O}_{\mathrm{in}}$ containing coordinate $0$ and $506$ octads $\mathcal{O}_{\mathrm{out}}$ not containing $0$, while its $2{,}576$ dodecads split into $1{,}288$ dodecads $\mathcal{D}_{\mathrm{in}}$ containing $0$ and $1{,}288$ complementary dodecads not containing $0$.
+
+\begin{theorem}[Pure-Integer Conway--Golay Exclusion Cascade and Self-Dual Higman--Sims $\mathrm{ETF}(176, 22)$]
+\label{thm:conway-golay}
+Fix the type-$3$ Leech vector $v_0 := (5, 1, 1, \dots, 1)^T \in \Z^{24}$ ($\|v_0\|_2^2 = 48$) and define $276$ integer vectors $u_i := 2 x_i - v_0 \in v_0^\perp \subset \Z^{24}$ from the $23$ vectors $x_j := 4 e_0 + 4 e_j$ ($1 \le j \le 23$) and the $253$ octad vectors $x_O := 2\mathbf{1}_O$ ($O \in \mathcal{O}_{\mathrm{in}}$).
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item \textbf{Pure-integer Conway $\mathrm{ETF}(276, 23)$:} Every $u_i$ satisfies $\langle u_i, v_0 \rangle = 0$ and $\|u_i\|_2^2 = 80$, every distinct pair obeys $\langle u_i, u_j \rangle \in \{-16, +16\}$ (Welch constant $\alpha = \frac{16}{80} = \frac{1}{5}$), and the frame operator satisfies
+  \begin{equation}
+  \label{eq:conway-frame}
+    \sum_{i=1}^{276} u_i u_i^T \;=\; 960\, P_{v_0^\perp} \;=\; 960 I_{24} - 20 v_0 v_0^T.
+  \end{equation}
+  \item \textbf{Exact two-orbit integer $176$-exclusion POVM and Higman--Sims complement:} Every minimal Leech vector $x \in \Lambda_{24}$ ($\|x\|_2^2 = 32$) with $\langle x, v_0 \rangle = 16$ defines an integer normal $w := v_0 - 3 x \in v_0^\perp$ ($\|w\|_2^2 = 240$) annihilating exactly $176$ vectors of $\mathrm{ETF}(276, 23)$ and leaving $100$ vectors with $|\langle w, u_i \rangle| = 48$. Under $M_{23}$, these $11{,}178$ normals split into five explicit orbits of sizes $23 + 506 + 1{,}288 + 4{,}048 + 5{,}313 = 11{,}178$. In particular, combining the $23$ singleton normals $W_{23} := \{v_0 - 3(4 e_0 - 4 e_j)\}_{j=1}^{23}$ with the $4{,}048$ pointed-octad normals $W_{4048} := \{w_{O^*, j} : O^* \in \mathcal{O}_{\mathrm{out}},\, j \in O^*\}$ (where $w_{O^*, j}$ has entries $2$ at $0$, $-8$ at $j$, $4$ on $O^*\setminus\{j\}$, and $-2$ elsewhere) yields the exact $4{,}071$-outcome $176$-exclusion POVM
+  \begin{equation}
+  \label{eq:conway-povm}
+    \frac{1}{43{,}200}\!\left(4 \sum_{w \in W_{23}} w w^T + \sum_{w \in W_{4048}} w w^T\right) \;=\; P_{v_0^\perp},
+  \end{equation}
+  saturating $k_{\mathrm{Sam}}(276, 23) = 176$. Slicing by any $w_0 \in W_{506}$ produces $\mathrm{ETF}(176, 22) \subset S_{22} := \{v_0, w_0\}^\perp$, while orienting the $100$ complementary vectors to $\langle u_i, w_0 \rangle = +48$ yields negative-overlap adjacency graph $\langle u_i, u_j \rangle = -16$ isomorphic to the Higman--Sims graph $\mathrm{SRG}(100, 22, 0, 6)$.
+  \item \textbf{Exact self-dual $126$-antidistinguishability of $\mathrm{ETF}(176, 22)$ and Hoffman--Singleton complement:} Projecting the $8$ vectors of $W_{23}$ supported on $O^*$ and $168$ vectors of the dodecad orbit $W_{1288}$ onto $w_0^\perp$ via $240 w - \langle w, w_0 \rangle w_0$ and dividing by their greatest common divisor produces $176$ primitive integer vectors $\{n_1, \dots, n_{176}\} \subset S_{22}$ satisfying $\|n_i\|_2^2 = 80$, $\langle n_i, n_j \rangle \in \{-16, +16\}$ for all $i \neq j$ (forming an \emph{isomorphic copy of $\mathrm{ETF}(176, 22)$}),
+  \begin{equation}
+  \label{eq:hs-selfdual}
+    \frac{1}{640}\sum_{i=1}^{176} n_i n_i^T \;=\; P_{S_{22}},
+  \end{equation}
+  and each $n_i$ annihilates exactly $126$ vectors of $\mathrm{ETF}(176, 22)$ (saturating $k_{\mathrm{Sam}}(176, 22) = 126$). Slicing by $n_1$ yields $\mathrm{ETF}(126, 21) \subset S_{21} := \{v_0, w_0, n_1\}^\perp$, whose $50$ oriented complementary vectors have negative-overlap adjacency graph isomorphic to the Hoffman--Singleton graph $\mathrm{SRG}(50, 7, 0, 1)$.
+  \item \textbf{Exact $175$-outcome $90$-exclusion POVM and sub-Samuelson termination on $\mathrm{ETF}(126, 21)$:} Projecting the remaining $175$ duals $n_2, \dots, n_{176}$ onto $S_{21}$ via $m_i := 5 n_i - \frac{\langle n_i, n_1 \rangle}{16} n_1$ yields $175$ vectors with $\|m_i\|_2^2 = 1{,}920$, each annihilating exactly $90$ vectors of $\mathrm{ETF}(126, 21)$ and satisfying $\frac{1}{16{,}000}\sum_{i=2}^{176} m_i m_i^T = P_{S_{21}}$. Together with \cite[Theorem~3.1(b)]{Eriksson2026EtfMagic} and the non-existence of real $\mathrm{ETF}(96, 20)$ \cite{AzarijaMarc2020}, this establishes $90 \le k_{\max}(\mathrm{ETF}_{126, 21}) < 96 = k_{\mathrm{Sam}}(126, 21)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(a)} Every $x_i$ satisfies $\|x_i\|_2^2 = 32$ and $\langle x_i, v_0 \rangle = 24$ (for $x_j = 4 e_0 + 4 e_j$: $4(5) + 4(1) = 24$; for $x_O = 2\mathbf{1}_O$ with $0 \in O$: $2(5) + 7 \cdot 2(1) = 24$). Hence $\langle u_i, v_0 \rangle = 2(24) - 48 = 0$ and $\|u_i\|_2^2 = 4(32) - 4(24) + 48 = 80$. For $i \neq j$, $\langle u_i, u_j \rangle = 4\langle x_i, x_j \rangle - 48$. In the Steiner system $S(5, 8, 24)$, any two distinct octads intersect in $0$, $2$, or $4$ coordinates \cite{ConwaySloane1999}; because every $O \in \mathcal{O}_{\mathrm{in}}$ contains $0$, any two distinct octads in $\mathcal{O}_{\mathrm{in}}$ meet in $2$ or $4$ points, giving $\langle x_O, x_{O'} \rangle \in \{8, 16\}$. Likewise $\langle x_j, x_k \rangle = 16$ ($j \neq k$) and $\langle x_j, x_O \rangle = 16$ if $j \in O$ or $8$ if $j \notin O$. Thus $\langle u_i, u_j \rangle \in \{4(8)-48, 4(16)-48\} = \{-16, +16\}$ for all $i \neq j$. To prove \eqref{eq:conway-frame} directly from the block-incidence numbers of $S(5, 8, 24)$ (every coordinate $j \ge 1$ lies in $77$ octads of $\mathcal{O}_{\mathrm{in}}$, and every pair $\{j, k\} \subset \{1,\dots,23\}$ lies in $21$ octads of $\mathcal{O}_{\mathrm{in}}$), we evaluate the four symmetry classes of entries of $F := \sum_{i=1}^{276} u_i u_i^T$:
+\begin{itemize}[leftmargin=1.4em]
+  \item $F_{0,0} = 23(3^2) + 253(-1)^2 = 207 + 253 = 460 = 960 - 20(5^2)$;
+  \item $F_{0,j} = 1(3)(7) + 22(3)(-1) + 77(-1)(3) + 176(-1)(-1) = 21 - 66 - 231 + 176 = -100 = -20(5)(1)$;
+  \item $F_{j,j} = 1(7^2) + 22(-1)^2 + 77(3^2) + 176(-1)^2 = 49 + 22 + 693 + 176 = 940 = 960 - 20(1^2)$;
+  \item $F_{j,k} = 2(7)(-1) + 21(-1)^2 + 21(3^2) + 2 \cdot 56(3)(-1) + 120(-1)^2 = -14 + 21 + 189 - 336 + 120 = -20 = -20(1)(1)$ ($1 \le j < k \le 23$).
+\end{itemize}
+This verifies \eqref{eq:conway-frame} identically.
+
+\textbf{(b)} For any minimal Leech vector $x \in \Lambda_{24}$ ($\|x\|_2^2 = 32$) with $\langle x, v_0 \rangle = 16$, $w := v_0 - 3 x$ satisfies $\langle w, v_0 \rangle = 48 - 3(16) = 0$, $\|w\|_2^2 = 48 - 6(16) + 9(32) = 240$, and $\langle w, u_i \rangle = 48 - 6\langle x, x_i \rangle = 6(8 - \langle x, x_i \rangle)$. Because every inner product of distinct minimal vectors in $\Lambda_{24}$ lies in $\{0, \pm 8, \pm 16\}$ and $\langle x, x_i \rangle \ge 0$ for $\langle x, v_0 \rangle = 16$, $\langle x_i, v_0 \rangle = 24$, each $\langle w, u_i \rangle$ lies in $\{0, \pm 48\}$. For $w_0 = v_0 - 6\mathbf{1}_{O^*} \in W_{506}$ ($O^* \in \mathcal{O}_{\mathrm{out}}$), $\langle w_0, u_j \rangle = 0$ on the $8$ indices $j \in O^*$ and $\langle w_0, u_O \rangle = 0$ on the $168$ octads $O \in \mathcal{O}_{\mathrm{in}}$ meeting $O^*$ in $2$ points (since $70$ meet $O^*$ in $4$ points and $15$ are disjoint from $O^*$, leaving $253 - 70 - 15 = 168$), giving $8 + 168 = 176$ zeros and $15 + 15 + 70 = 100$ nonzeros. The five $M_{23}$-orbits of minimal vectors with $\langle x, v_0 \rangle = 16$ are: $23$ of shape $(4, -4, 0^{22})$, $506$ of shape $(0, 2^8, 0^{15})$ on $\mathcal{O}_{\mathrm{out}}$, $1{,}288$ of shape $(3, -1^{11}, 1^{12})$ on $\mathcal{D}_{\mathrm{in}}$, $4{,}048 = 506 \times 8$ of shape $(1, 3, -1^7, 1^{15})$ on pointed octads $(O^*, j)$, and $5{,}313 = 253 \times \binom{7}{2}$ of shape $(2, 2^5, -2^2, 0^{16})$ on $\mathcal{O}_{\mathrm{in}}$ (total $11{,}178$). On $v_0^\perp$, the $M_{23}$-invariant decomposition splits into the $1$-dimensional line $\R e_0'$ ($e_0' := (23, -5, \dots, -5)^T$, $\|e_0'\|_2^2 = 1{,}104$) and the $22$-dimensional irreducible subspace $\{x_0 = 0,\, \sum_{j=1}^{23} x_j = 0\}$. Direct evaluation (certified in exact integer arithmetic by Checks~\texttt{C04}--\texttt{C06}) gives eigenvalues $(2{,}352,\; 144)$ for $\sum_{W_{23}} w w^T$ and $(33{,}792,\; 42{,}624)$ for $\sum_{W_{4048}} w w^T$ on these two subspaces; taking weights $(4, 1)$ equalizes both blocks to $4(2{,}352) + 33{,}792 = 4(144) + 42{,}624 = 43{,}200$, proving \eqref{eq:conway-povm}. Orienting the $100$ non-annihilated vectors of $w_0$ to $\langle u_i, w_0 \rangle = +48$ and forming the adjacency graph $\langle u_i, u_j \rangle = -16$ yields $\mathrm{SRG}(100, 22, 0, 6)$ (Check~\texttt{C06}; see also Theorem~\ref{thm:srg-complement}).
+
+\textbf{(c)--(d)} Orthogonal projection of $W_{23}$ and $W_{1288}$ onto $w_0^\perp$ yields $8$ and $168$ distinct primitive integer vectors, respectively, annihilating exactly $126$ vectors of $\mathrm{ETF}(176, 22)$. Check~\texttt{C07} verifies in exact integers that these $176$ normals $\{n_i\}$ obey $\|n_i\|_2^2 = 80$, $\langle n_i, n_j \rangle \in \{\pm 16\}$ ($i \neq j$), and $3\sum_{i=1}^{176} n_i n_i^T = 8(240 I_{24} - 5 v_0 v_0^T - w_0 w_0^T) = 3 \cdot 640\,P_{S_{22}}$, proving \eqref{eq:hs-selfdual} and self-duality. Slicing by $n_1$ leaves $50$ oriented vectors whose negative-overlap adjacency graph is $\mathrm{SRG}(50, 7, 0, 1)$ (Check~\texttt{C08}). Finally, projecting $n_2, \dots, n_{176}$ onto $S_{21}$ via $m_i = 5 n_i - \frac{\langle n_i, n_1 \rangle}{16} n_1$ gives $\|m_i\|_2^2 = 25(80) - 80 = 1{,}920$, and because $\{n_i\}$ is a tight frame on $S_{22}$ with scalar $640$,
+\[
+  \sum_{i=2}^{176} m_i m_i^T \;=\; 25\, P_{S_{21}}\!\left(\sum_{i=1}^{176} n_i n_i^T\right) P_{S_{21}} \;=\; 25 \cdot 640\, P_{S_{21}} \;=\; 16{,}000\, P_{S_{21}}.
+\]
+Each $m_i$ annihilates exactly $90$ vectors of $\mathrm{ETF}(126, 21)$ (Check~\texttt{C09}). Since real $\mathrm{ETF}(96, 20)$ does not exist (as its switching class would require $\mathrm{SRG}(95, 40, 12, 20)$, ruled out in \cite{AzarijaMarc2020}), Theorem~3.1(b) of \cite{Eriksson2026EtfMagic} strictly precludes $k = k_{\mathrm{Sam}}(126, 21) = 96$, proving $90 \le k_{\max}(\mathrm{ETF}_{126, 21}) < 96$. Figure~\ref{fig:1}(a) summarizes the exact $\alpha = \frac{1}{5}$ cascade.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_conway_golay_srg_complement_tower.png}
+  \caption{\textbf{Sporadic Conway--Golay exclusion cascade and universal SRG-complement invariants (Theorems~\ref{thm:conway-golay} and~\ref{thm:srg-complement}).}
+  \emph{(a)} Samuelson ceiling $k_{\mathrm{Sam}}(n, d)$ versus exact pure-integer Golay/Leech POVMs along $\alpha = \frac{1}{5}$: exact saturation on $\mathrm{ETF}(276, 23)$ ($176$, Higman--Sims complement) and self-dual $\mathrm{ETF}(176, 22)$ ($126$, Hoffman--Singleton complement), terminating strictly below $96$ at $90$ on $\mathrm{ETF}(126, 21)$.
+  \emph{(b)} Closed-form complement degree $\kappa(q, t)$ and common-neighbor invariant $\lambda(q, t)$ as functions of the Welch-pole offset $t = q^2 - d$, exhibiting the universal empty-graph boundary $t = q$ and the direct negative-$\lambda$ obstruction $\lambda(3, 1) = -2 < 0$ at $(q = 3, d = 8)$.}
+  \label{fig:1}
+\end{figure}
+
+\section{Universal SRG-Complement Saturation Theorem}
+\label{sec:srg}
+
+The appearance of the Higman--Sims graph $\mathrm{SRG}(100, 22, 0, 6)$ and Hoffman--Singleton graph $\mathrm{SRG}(50, 7, 0, 1)$ in Theorem~\ref{thm:conway-golay}—and of $6K_2$ and $\overline{K}_6$ along $\alpha = \frac{1}{3}$—is not a sporadic coincidence. We now prove that \emph{every} constant-overlap Samuelson saturation of a real ETF fixes the entire spectrum and SRG parameter tuple of its complement uniquely from the Welch denominator $q = 1/\alpha$ and pole offset $t = q^2 - d$.
+
+\begin{theorem}[Universal SRG-Complement Saturation Criterion and Negative-$\lambda$ Obstruction]
+\label{thm:srg-complement}
+Let $\mathcal{E} = \{\ket{\psi_1}, \dots, \ket{\psi_n}\} \subset \R^d$ ($d \ge 3$) be a real $(n, d)$ ETF with rational Welch constant $\alpha = 1/q$ ($q \in \N$, $q \ge 2$) and pole offset $t := q^2 - d \in \{1, \dots, q\}$, so that $n = \frac{d(q^2 - 1)}{t}$ and $k_{\mathrm{Sam}}(n, d) = \frac{(d - 1)(q^2 - 1)}{t + 1}$. Suppose a unit normal $\ket{\eta} \in \R^d$ annihilates a $(k_{\mathrm{Sam}}, d - 1)$ sub-ETF $T \subset \mathcal{E}$ and has constant squared overlap $|\braket{\eta}{\psi_j}|^2 = \beta^2$ across the complement $U := \mathcal{E} \setminus T$ of size $m := n - k_{\mathrm{Sam}}$. Orienting each $\ket{\psi_j}$ ($j \in U$) so that $\braket{\eta}{\psi_j} = +\beta$ and defining the negative-overlap complement graph $\Gamma_U$ on $U$ by $i \sim j \iff \braket{\psi_i}{\psi_j} = -1/q$, we have:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item \textbf{Exact complement order, overlap, and regular spectrum:} Necessarily
+  \begin{equation}
+  \label{eq:srg-m-beta}
+    m \;=\; \frac{q^2(q^2 - 1)}{t(t + 1)}, \qquad \beta^2 \;=\; \frac{t + 1}{q^2},
+  \end{equation}
+  and $\Gamma_U$ is automatically $\kappa$-regular with exact degree and eigenvalues $\bigl(\kappa^1,\; r^{m - d},\; (-s)^{d - 1}\bigr)$ given by
+  \begin{equation}
+  \label{eq:srg-kappa-r-s}
+  \begin{gathered}
+    \kappa(q, t) \;=\; \frac{(q - 1)\bigl(q(q + 1)(q - t - 1) + t(t + 1)\bigr)}{2 t(t + 1)}, \\
+    r \;=\; \frac{q - 1}{2}, \qquad
+    s(q, t) \;=\; \frac{(q - 1)\bigl(q(q + 1) - t(t + 1)\bigr)}{2 t(t + 1)}.
+  \end{gathered}
+  \end{equation}
+  \item \textbf{Three-regime classification:}
+  \begin{itemize}[leftmargin=1.4em]
+    \item \emph{Empty-graph boundary ($t = q$, $d = q^2 - q$):} $m = d$, $m - d = 0$, $\kappa = s = 0$, and $\Gamma_U \cong \overline{K}_d$ (recovering $\overline{K}_6$ for $\mathrm{ETF}(16, 6)$ and $\overline{K}_{20}$ for $(96, 20)$).
+    \item \emph{Disjoint-clique boundary ($t = q - 1$, $d = q^2 - q + 1$):} $\kappa = r = \frac{q - 1}{2}$, $s = 1$, and $\Gamma_U$ is a disjoint union of $\frac{2m}{q+1}$ cliques $K_{(q+1)/2}$ (recovering $6 K_2$ for $\mathrm{ETF}(28, 7)$ and $10 K_3$ for $(126, 21)$).
+    \item \emph{Strongly regular regime ($1 \le t \le q - 2$):} $\kappa > r > 0 > -s$, so $\Gamma_U$ is a connected strongly regular graph $\mathrm{SRG}(m, \kappa, \lambda, \mu)$ with
+    \begin{equation}
+    \label{eq:srg-lam-mu}
+      \mu(q, t) \;=\; \kappa(q, t) - r\, s(q, t), \qquad \lambda(q, t) \;=\; \mu(q, t) + r - s(q, t).
+    \end{equation}
+    In particular, $(q, t) = (5, 2)$ uniquely forces $\mathrm{SRG}(100, 22, 0, 6)$ (Higman--Sims), and $(q, t) = (5, 3)$ uniquely forces $\mathrm{SRG}(50, 7, 0, 1)$ (Hoffman--Singleton).
+  \end{itemize}
+  \item \textbf{Negative-$\lambda$ obstruction:} At $(q, d, t) = (3, 8, 1)$, \eqref{eq:srg-kappa-r-s}--\eqref{eq:srg-lam-mu} yield $(m, \kappa, r, -s) = (36, 7, 1, -5)$, forcing $\mu = 2$ and $\lambda = -2 < 0$, providing an elementary combinatorial obstruction (independent of the real Gerzon bound $36 < 64$) against any constant-overlap real regular complement at $(64, 8)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(a)} Writing $d = q^2 - t$ and subtracting $k_{\mathrm{Sam}} = \frac{(q^2 - t - 1)(q^2 - 1)}{t + 1}$ from $n = \frac{(q^2 - t)(q^2 - 1)}{t}$ gives
+\[
+  m \;=\; \frac{(q^2 - 1)\bigl((q^2 - t)(t + 1) - (q^2 - t - 1)t\bigr)}{t(t + 1)} \;=\; \frac{q^2(q^2 - 1)}{t(t + 1)}.
+\]
+By \eqref{eq:complement-gram-op}, $G_U \ket{\eta} = \frac{n}{d}\ket{\eta}$, so $m\beta^2 = \sum_{j \in U} |\braket{\eta}{\psi_j}|^2 = \bra{\eta} G_U \ket{\eta} = \frac{n}{d} = \frac{q^2 - 1}{t}$, yielding $\beta^2 = \frac{n}{dm} = \frac{t + 1}{q^2}$ and proving \eqref{eq:srg-m-beta}. Let $\tilde{G}_U \in \R^{m \times m}$ be the Gram matrix of the oriented vectors $\{\ket{\psi_j} : j \in U\}$. Since $\tilde{G}_U$ shares the exact nonzero spectrum of the frame operator $G_U$ in \eqref{eq:complement-gram-op}, $\tilde{G}_U$ has eigenvalues:
+\begin{itemize}[leftmargin=1.4em]
+  \item $\frac{n}{d} = \frac{q^2 - 1}{t}$ with multiplicity $1$, on the eigenvector $\mathbf{1} \in \R^m$ (because $\sum_{j \in U} \beta \ket{\psi_j} = G_U \ket{\eta} = \frac{n}{d}\ket{\eta} \implies (\tilde{G}_U \mathbf{1})_i = \frac{n}{d}$ for all $i \in U$);
+  \item $\frac{n}{d} - \frac{k_{\mathrm{Sam}}}{d - 1} = \frac{q^2 - 1}{t} - \frac{q^2 - 1}{t + 1} = \frac{q^2 - 1}{t(t + 1)}$ with multiplicity $d - 1$ (orthogonal to $\mathbf{1}$);
+  \item $0$ with multiplicity $m - d$ (orthogonal to $\mathbf{1}$).
+\end{itemize}
+On the other hand, by definition of the adjacency matrix $A$ of $\Gamma_U$, $\tilde{G}_U = I_m + \frac{1}{q}(J_m - I_m - 2 A)$, so
+\begin{equation}
+\label{eq:adj-from-gram}
+  A \;=\; \frac{q - 1}{2} I_m + \frac{1}{2} J_m - \frac{q}{2}\tilde{G}_U.
+\end{equation}
+Applying \eqref{eq:adj-from-gram} to the three mutually orthogonal eigenspaces of $\tilde{G}_U$ (where $J_m \mathbf{1} = m\mathbf{1}$ and $J_m = 0$ on $\mathbf{1}^\perp$) immediately proves that $A\mathbf{1} = \kappa\mathbf{1}$ ($\Gamma_U$ is automatically $\kappa$-regular!) with
+\[
+  \kappa \;=\; \frac{q - 1 + m - q(n/d)}{2} \;=\; \frac{(q - 1)\bigl(q(q + 1)(q - t - 1) + t(t + 1)\bigr)}{2 t(t + 1)}
+\]
+(using $q^2(q^2 - 1) - q(q^2 - 1)(t + 1) + (q - 1)t(t + 1) = (q - 1)(q(q + 1)(q - t - 1) + t(t + 1))$), eigenvalue $r = \frac{q - 1}{2}$ on $\ker(\tilde{G}_U)$ (multiplicity $m - d$), and eigenvalue
+\[
+  -s \;=\; \frac{q - 1}{2} - \frac{q(q^2 - 1)}{2 t(t + 1)} \;=\; -\frac{(q - 1)\bigl(q(q + 1) - t(t + 1)\bigr)}{2 t(t + 1)}
+\]
+on the $(d - 1)$-dimensional eigenspace. This proves \eqref{eq:srg-kappa-r-s}.
+
+\textbf{(b)--(c)} At $t = q$, $q(q+1)(q - q - 1) + q(q+1) = 0$ gives $\kappa = s = 0$, while $m = q^2 - q = d$ gives $m - d = 0$, so $A = 0$ ($\Gamma_U \cong \overline{K}_d$). At $t = q - 1$, $q - t - 1 = 0$ gives $\kappa = r = \frac{q - 1}{2}$ and $q(q+1) - (q-1)q = 2q$ gives $s = 1$; a regular graph whose only eigenvalues are $\kappa$ and $-1$ is a disjoint union of complete graphs $K_{\kappa + 1} = K_{(q+1)/2}$. For $1 \le t \le q - 2$, we have $q - t - 1 \ge 1$, so $\kappa > r > 0$ and $s > 1$: since $A$ has a unique largest eigenvalue $\kappa$ on $\mathbf{1}$ and exactly two distinct eigenvalues $\{r, -s\}$ on $\mathbf{1}^\perp$, $\Gamma_U$ is connected and strongly regular with $\mu = \kappa - rs$ and $\lambda = \mu + r - s$ \cite{BrouwerHaemers2012}. Substituting $(q, t) \in \{(5, 2), (5, 3), (3, 1)\}$ into \eqref{eq:srg-m-beta}--\eqref{eq:srg-lam-mu} yields $(100, 22, 0, 6)$, $(50, 7, 0, 1)$, and $(36, 7, -2, 2)$ respectively (visualized in Figure~\ref{fig:1}(b)).
+\end{proof}
+
+\section{The Hoggar SIC: \texorpdfstring{$504$}{504}-Stabilizer Dichotomy and Bargmann Balance}
+\label{sec:hoggar}
+
+In complex dimension $d = 8$, the $64$-state Hoggar SIC \cite{Hoggar1998} lives on the $\alpha = \frac{1}{3}$ Welch hyperbola at $(q, d, t) = (3, 8, 1)$ where Theorem~\ref{thm:srg-complement}(c) rules out a real regular complement. Generating the $64$ states $\mathcal{S}_{\mathrm{Hog}} = \{P\ket{f_{\mathrm{Hog}}} : P \in \mathcal{P}_3 / \{\pm 1, \pm i\}\}$ from the canonical sparse Gaussian-integer fiducial
+\begin{equation}
+\label{eq:hoggar-fid}
+  \ket{f_{\mathrm{Hog}}} \;:=\; \frac{1}{\sqrt{6}}\bigl(1+i,\; 0,\; -1,\; 1,\; -i,\; -1,\; 0,\; 0\bigr)^T \;\in\; \frac{1}{\sqrt{6}}\Z[i]^8,
+\end{equation}
+every pairwise overlap satisfies $6\braket{s_i}{s_j} \in \{\pm 2, \pm 2i\}$, defining the exact Gaussian-integer phase matrix $Q_{ij} := 3\braket{s_i}{s_j} \in \{\pm 1, \pm i\}$ ($i \neq j$, $Q_{ii} = 0$).
+
+\begin{theorem}[Hoggar SIC $504$-Stabilizer Dichotomy and Bargmann Balance]
+\label{thm:hoggar-504}
+For the $64$-state Hoggar SIC $\mathcal{S}_{\mathrm{Hog}} \subset \C^8$ generated by \eqref{eq:hoggar-fid}:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item \textbf{Exact dichotomy across all $1{,}080$ $3$-qubit stabilizer states:} Across all $135$ maximal isotropic (Lagrangian) subspaces of $\F_2^6$ ($135 \times 8 = 1{,}080$ $3$-qubit stabilizer states $\ket{\phi}$), the Hoggar zero count $z(\ket{\phi}) := |\{i \in [64] : \braket{\phi}{s_i} = 0\}|$ takes \emph{only two values}: exactly $504 = 63 \times 8$ stabilizer states satisfy $z(\ket{\phi}) = 24$ (partitioning into $63$ complete orthonormal-basis $24$-exclusion POVMs), while the remaining $576$ stabilizer states satisfy $z(\ket{\phi}) = 0$.
+  \item \textbf{Exact non-flat $24$-slice Gram spectrum:} Every $24$-state stabilizer slice $T = \ket{\phi}^\perp \cap \mathcal{S}_{\mathrm{Hog}}$ has Gram operator $G_{24} = \sum_{i \in T} \ketbra{s_i}{s_i}$ obeying the exact cubic minimal polynomial
+  \begin{equation}
+  \label{eq:hoggar-minpoly}
+    G_{24}\!\left(G_{24} - \frac{8}{3}I_8\right)\!(G_{24} - 4 I_8) \;=\; 0,
+  \end{equation}
+  with eigenvalue multiplicities $\mathrm{spec}(G_{24}) = \bigl(4^4, (\frac{8}{3})^3, 0^1\bigr)$ on $\C^8$ (or $\bigl(4^4, (\frac{8}{3})^3, 0^{17}\bigr)$ for the $24 \times 24$ Gram matrix), $\Tr(G_{24}) = 24$, and $\Tr(G_{24}^2) = \frac{256}{3}$.
+  \item \textbf{Exact $2$-transitive Bargmann balance and sub-ETF constraint:} For every pair $(0, j)$ ($j = 1, \dots, 63$), the $62$ normalized triple products $Q_{0c} Q_{cj} / Q_{0j} \in \{\pm 1, \pm i\}$ ($c \notin \{0, j\}$) have the identical distribution $(n_{+1}, n_{-1}, n_{+i}, n_{-i}) = (24, 6, 16, 16)$ (reconciling $Q^2 = 63 I_{64} + 18 Q$). Moreover, any $(28, 7)$ sub-ETF $T \subset \mathcal{S}_{\mathrm{Hog}}$ saturating $k_{\mathrm{Sam}}(64, 8) = 28$ would have to satisfy the exact Gaussian-integer equation $Q_T^2 = 27 I_{28} + 6 Q_T$ (i.e., $n_{+1} - n_{-1} = 6$ and $n_{+i} = n_{-i}$ within $T$ for every pair in $T$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(a)} A $3$-qubit stabilizer state is uniquely specified by one of the $(2^1+1)(2^2+1)(2^3+1) = 135$ Lagrangian subspaces $L \subset \F_2^6$ and one of the $8$ sign characters $(s_1, s_2, s_3) \in \{\pm 1\}^3$ on a basis $\{g_1, g_2, g_3\}$ of $L$, with unnormalized projector $8\ketbra{\phi}{\phi} = (I_8 + s_1 P_{g_1})(I_8 + s_2 P_{g_2})(I_8 + s_3 P_{g_3}) \in M_8(\Z[i])$. Check~\texttt{C12} enumerates all $135$ Lagrangian subspaces and all $1{,}080$ exact $\Q(i)$ stabilizer rays, verifying zero-count histogram $\{0 : 576,\; 24 : 504\}$ identically. Because each Lagrangian subspace yields an $8$-state orthonormal basis and the $3$-qubit Pauli group acts transitively on the $8$ basis vectors of every Lagrangian subspace while preserving $\mathcal{S}_{\mathrm{Hog}}$, all $8$ states in a given Lagrangian basis share the same zero count; hence the $504$ zero-count-$24$ states form precisely $504/8 = 63$ complete orthonormal bases, each a $24$-exclusion POVM (Figure~\ref{fig:2}(a)).
+
+\textbf{(b)} Working in scaled norm-$6$ Gaussian integers $F_{24} := 6 G_{24} \in M_8(\Z[i])$ on the computational-basis slice $T_0 = \{i : s_i[0] = 0\}$ ($|T_0| = 24$), Check~\texttt{C13} verifies $F_{24}(F_{24} - 16 I_8)(F_{24} - 24 I_8) = 0$ identically, proving \eqref{eq:hoggar-minpoly}. Letting $m_4, m_{8/3}$ be the multiplicities of eigenvalues $4$ and $\frac{8}{3}$ on $\C^8$ (with $m_0 \ge 1$ since $\ket{0} \in \ker(G_{24})$), the ETF moment formulas give $\Tr(G_{24}) = 4 m_4 + \frac{8}{3} m_{8/3} = 24$ and $\Tr(G_{24}^2) = 16 m_4 + \frac{64}{9} m_{8/3} = 24 + \frac{24 \cdot 23}{9} = \frac{256}{3}$. Solving this $2 \times 2$ linear system yields $(m_4, m_{8/3}, m_0) = (4, 3, 1)$ uniquely. Since the $63$ complete ONBs lie in the symmetry orbit of $\mathrm{PSU}(3, 3) \cdot 2$ (order $12{,}096 = 504 \times 24$, \cite{Stacey2016}), every $24$-state stabilizer slice has the identical spectrum.
+
+\textbf{(c)} Check~\texttt{C11} verifies in exact $\Q(i)$ that for all $63$ indices $j \in \{1, \dots, 63\}$, the $62$ quotients $Q_{0c} Q_{cj} / Q_{0j}$ distribute identically as $(24, 6, 16, 16)$ (summing to $24 - 6 + 16i - 16i = 18$, matching $G_{64}^2 = 8 G_{64} \iff (I + \frac{1}{3}Q)^2 = 8(I + \frac{1}{3}Q) \iff Q^2 = 63 I_{64} + 18 Q$). Similarly, if $T \subset [64]$ of size $28$ forms a $(28, 7)$ ETF, its normalized $28 \times 28$ Gram matrix obeys $G_T = I_{28} + \frac{1}{3} Q_T$ and $G_T^2 = \frac{28}{7} G_T = 4 G_T$, which expands to $I_{28} + \frac{2}{3} Q_T + \frac{1}{9} Q_T^2 = 4 I_{28} + \frac{4}{3} Q_T$, i.e., $Q_T^2 = 27 I_{28} + 6 Q_T$. (In addition, empirical sampling of $30{,}000$ random $7$-subset hyperplanes—Figure~\ref{fig:2}(b)—records $5{,}446$ hits at $24$ and zero hits in $\{25, 26, 27, 28\}$, while \texttt{tests/test\_adversarial.py} confirms that every pair $(0, 1)$ lies in exactly $3$ rank-$3$ $4$-circuits.)
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_hoggar_504_stabilizers_and_bargmann.png}
+  \caption{\textbf{Hoggar SIC stabilizer dichotomy, $24$-slice spectrum, and hyperplane census (Theorem~\ref{thm:hoggar-504}).}
+  \emph{(a)} Exact $\Q(i)$ dichotomy across all $1{,}080$ $3$-qubit stabilizer states: $504 = 63 \times 8$ states annihilate $24$ Hoggar lines (each slice having non-flat Gram spectrum $(4^4, (8/3)^3, 0^{17})$) and $576$ annihilate $0$.
+  \emph{(b)} Empirical zero-count distribution across $27{,}480$ full-rank random $7$-subset hyperplanes of $\mathcal{S}_{\mathrm{Hog}}$, showing $5{,}446$ hits at $24$, zero hits in $\{25, \dots, 28\}$, and exact $2$-transitive Bargmann balance $(24, 6, 16, 16)$.}
+  \label{fig:2}
+\end{figure}
+
+\section{Non-Divisor Stabilizer Magic Necessity, Exact \texorpdfstring{$1$}{1}-Bit Law, and Prime \texorpdfstring{$-2$}{-2} Integrality Gaps}
+\label{sec:magic-gaps}
+
+In \cite{Eriksson2026EtfMagic}, we proved that for \emph{unassisted} ($r = 1$) exclusion of the $d^2$ Weyl--Heisenberg channels $\calW_d$, stabilizer magic $M_2(\ket{\psi})$ is a strict anti-resource ($k = d^2 - d \iff M_2 = 0$), and similarly for every divisor Schmidt rank $r \mid d$ a stabilizer probe achieves $k_{\max}(d, r) = d^2 - d/r$ with $M_2 = 0$ \cite{Eriksson2026ChannelExclusion}. We now prove that at \emph{every non-divisor Schmidt rank $r \nmid d$}, the resource polarity reverses: non-local stabilizer magic becomes strictly mandatory, and prime dimensions $p \ge 7$ exhibit strict $-2$ integrality gaps below the conditional min-entropy floor.
+
+\begin{theorem}[Bipartite Stabilizer Divisibility, Exact $1$-Bit $r = 2$ Law, and Prime $-2$ Integrality Gaps]
+\label{thm:magic-gaps}
+Consider bipartite pure probes $\ket{\Psi}_{AB} \in \C^d \otimes \C^d$ ($d \ge 2$) of Schmidt rank $r \in \{1, \dots, d\}$ for the $d^2$ Weyl--Heisenberg channels $\calW_d$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item \textbf{Bipartite stabilizer divisibility and non-divisor magic necessity:} Every pure bipartite Weyl--Heisenberg stabilizer state $\ket{\Psi} \in \C^d \otimes \C^d$ (i.e., $M_2(\ket{\Psi}) = 0$) has Schmidt rank $r$ dividing $d$. Contrapositively, for every non-divisor Schmidt rank $r \nmid d$ (which exists for every $d \ge 3$, e.g., $r = d - 1$), \emph{every} pure probe of Schmidt rank $r$ carries strictly positive non-local magic $M_2(\ket{\Psi}) > 0$.
+  \item \textbf{Exact $1$-bit non-local magic law for $\ket{\Psi_{d,2}}$:} For the rank-$2$ palindromic $q$-binomial probe $\ket{\Psi_{d, 2}} := \frac{1}{\sqrt{2}}(\ket{00} + \ket{11}) \in \C^d \otimes \C^d$ achieving $k = d(d - 1) + 1$ on $\calW_d$ \cite{Eriksson2026EtfMagic}, its bipartite $2$-R\'enyi stabilizer magic is given identically by
+  \begin{equation}
+  \label{eq:one-bit-law}
+    M_2(\ket{\Psi_{d, 2}}) \;=\; \begin{cases} 0, & d = 2, \\ 1, & d \ge 3. \end{cases}
+  \end{equation}
+  Moreover, at $(d, r) = (4, 3)$ the non-uniform $q$-binomial probe $\ket{\Psi_{4,3}} = \frac{1}{2}\ket{00} + \frac{1}{\sqrt{2}}\ket{11} + \frac{1}{2}\ket{22}$ also obeys $M_2(\ket{\Psi_{4,3}}) = 1$ exactly, while for $d \ge 6$ the $r = d - 1$ probes cross strictly below $1$ bit (e.g., $M_2(\ket{\Psi_{6,5}}) \approx 0.9648$).
+  \item \textbf{Infinite family of strict $-2$ integrality gaps for every prime $p \ge 7$:} For every prime $p \ge 7$ and Schmidt rank $r = p - 3$, the conditional min-entropy integer floor is $\lfloor p^2 - p/(p - 3) \rfloor = p^2 - 2$, whereas exact $(p^2 - 3)$-antidistinguishability of $\calW_p$ is strictly impossible and exact $(p^2 - 4)$-antidistinguishability is attained by $\ket{\Psi_{p, p-3}}$, proving
+  \begin{equation}
+  \label{eq:prime-minus2-gap}
+    k_{\max}(p, p - 3) \;=\; p^2 - 4 \;<\; p^2 - 2 \;=\; \left\lfloor p^2 - \frac{p}{p - 3}\right\rfloor
+    \qquad (\forall\text{ prime } p \ge 7).
+  \end{equation}
+  In particular, for $p = 7$ the staircase satisfies $k_{\max}(7, 1) = 42$, $k_{\max}(7, 3) \le 45 < 46$, $k_{\max}(7, 4) = 45 < 47$ (gap $-2$), $k_{\max}(7, 5) = 46 < 47$ (gap $-1$), $k_{\max}(7, 6) = 47$, and $k_{\max}(7, 7) = 48$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(a)} Suppose $\ket{\Psi} \in \C^d \otimes \C^d$ satisfies $M_2(\ket{\Psi}) = 0$, so $|\bra{\Psi} W_u \otimes W_v \ket{\Psi}| \in \{0, 1\}$ for all $(u, v) \in \Z_d^4$. Define the local stabilizer label set $S_A := \{u \in \Z_d^2 : |\bra{\Psi} W_u \otimes I_d \ket{\Psi}| = 1\}$. For every $u \in S_A$, Cauchy--Schwarz equality gives $(W_u \otimes I_d)\ket{\Psi} = e^{i\theta_u}\ket{\Psi}$ for a unique phase $e^{i\theta_u}$. Setting $\tilde{W}_u := e^{-i\theta_u} W_u$ ($u \in S_A$), we have $(\tilde{W}_u \otimes I_d)\ket{\Psi} = \ket{\Psi}$, so for any $u, u' \in S_A$, $(\tilde{W}_u \tilde{W}_{u'} \otimes I_d)\ket{\Psi} = \ket{\Psi}$; since $W_u W_{u'}$ is a scalar multiple of $W_{u + u'}$, we obtain $u + u' \in S_A$ and applying both sides to $\ket{\Psi}$ fixes the projective scalar identically to $1$: $\tilde{W}_u \tilde{W}_{u'} = \tilde{W}_{u + u'}$ (and similarly $\tilde{W}_u^* = \tilde{W}_{-u}$). Thus $\{\tilde{W}_u : u \in S_A\}$ is an honest unitary representation of the finite additive subgroup $S_A \le \Z_d^2$, and the operator $P_A := \frac{1}{|S_A|}\sum_{u \in S_A} \tilde{W}_u$ is an orthogonal projector ($P_A^* = P_A$, $P_A^2 = P_A$) with $\Tr(P_A) = \frac{d}{|S_A|}$ (since $\Tr(W_u) = d\,\delta_{u, 0}$). Expanding the reduced density matrix $\rho_A = \Tr_B\ketbra{\Psi}{\Psi}$ in the orthogonal basis $\{W_u\}$ yields
+\[
+  \rho_A \;=\; \frac{1}{d}\sum_{u \in \Z_d^2} \Tr(W_u^* \rho_A)\, W_u
+  \;=\; \frac{1}{d}\sum_{u \in S_A} \bra{\Psi} W_u^* \otimes I_d \ket{\Psi}\, W_u
+  \;=\; \frac{1}{d}\sum_{u \in S_A} e^{-i\theta_u} W_u
+  \;=\; \frac{|S_A|}{d}\, P_A.
+\]
+Hence the Schmidt rank $r = \rank(\rho_A) = \Tr(P_A) = \frac{d}{|S_A|}$ satisfies $|S_A|\,r = d$, so $r \mid d$. Finally, for every $d \ge 3$, $1 < d - 1 < d < 2(d - 1)$, so $(d - 1) \nmid d$ and non-divisor ranks exist in every dimension $d \ge 3$.
+
+\textbf{(b)} Let $\ket{\Psi} = \sum_{j=0}^{r-1} \sqrt{\lambda_j}\ket{j, j}$ be any Schmidt-diagonal state on $\C^d \otimes \C^d$ (with $\lambda_j = 0$ for $j \ge r$). Since $(W_{a, b} \otimes W_{c, e})\ket{j, j} = \omega^{(b+e)j}\ket{j+a, j+c}$ ($\omega := e^{2\pi i/d}$), the expectation $\bra{\Psi} W_{a, b} \otimes W_{c, e} \ket{\Psi}$ vanishes whenever $a \neq c$, and when $a = c$ equals $\hat{v}_a(s) := \sum_{j=0}^{d-1} \sqrt{\lambda_{(j+a)\bmod d}\,\lambda_j}\,\omega^{s j}$ depending only on $s := (b + e) \bmod d$ (each $s$ occurring $d$ times). Therefore
+\begin{equation}
+\label{eq:schmidt-m2-dft}
+  2^{-M_2(\ket{\Psi})} \;=\; \frac{1}{d^2}\sum_{a=0}^{d-1} d \sum_{s=0}^{d-1} |\hat{v}_a(s)|^4
+  \;=\; \frac{1}{d}\sum_{a=0}^{d-1}\sum_{s=0}^{d-1} |\hat{v}_a(s)|^4.
+\end{equation}
+Specialize to $\ket{\Psi_{d, 2}}$ ($\lambda_0 = \lambda_1 = \frac{1}{2}$, $\lambda_j = 0$ for $j \ge 2$). At $a = 0$, $\hat{v}_0(s) = \frac{1}{2}(1 + \omega^s)$, so expanding $|1 + z|^4 = (1 + z)^2(1 + z^{-1})^2 = z^{-2} + 4 z^{-1} + 6 + 4 z + z^2$ and summing over $z = \omega^s$ ($s = 0, \dots, d - 1$, where $\sum_s \omega^{ms} = d\,\mathbf{1}_{d \mid m}$) gives:
+\begin{itemize}[leftmargin=1.4em]
+  \item For $d \ge 3$: only $m = 0$ is divisible by $d$, so $\sum_s |\hat{v}_0(s)|^4 = \frac{6 d}{16}$. Moreover, $1 \neq d - 1 \pmod d$, so the shifts $a = 1$ (only $j = 0$ survives, $|\hat{v}_1(s)| = \frac{1}{2}$) and $a = d - 1$ (only $j = 1$ survives, $|\hat{v}_{d-1}(s)| = \frac{1}{2}$) are \emph{distinct}, each contributing $\sum_s (\frac{1}{2})^4 = \frac{d}{16}$, while all other $a$ vanish identically. Summing in \eqref{eq:schmidt-m2-dft} gives $2^{-M_2(\ket{\Psi_{d,2}})} = \frac{1}{d}\bigl(\frac{6d}{16} + \frac{d}{16} + \frac{d}{16}\bigr) = \frac{8}{16} = \frac{1}{2}$, proving $M_2(\ket{\Psi_{d,2}}) = 1$ for every $d \ge 3$.
+  \item For $d = 2$: $m \in \{-2, 0, +2\}$ all divide by $2$, giving $\sum_s |\hat{v}_0(s)|^4 = \frac{(1+6+1)\cdot 2}{16} = 1$, and $a = 1 \equiv d - 1 \pmod 2$ collides with $a = 1$ having two nonzero entries $j \in \{0, 1\}$ (identical to $a = 0$, contributing $1$), giving $2^{-M_2} = \frac{1}{2}(1 + 1) = 1$, hence $M_2(\ket{\Psi_{2,2}}) = 0$.
+\end{itemize}
+At $(d, r) = (4, 3)$ with $\lambda = (\frac{1}{4}, \frac{1}{2}, \frac{1}{4}, 0)$, direct evaluation of \eqref{eq:schmidt-m2-dft} (Check~\texttt{C15}) yields $\sum_{s=0}^3 |\hat{v}_a(s)|^4$ equal to $\frac{9}{8}$ ($a=0$), $\frac{3}{8}$ ($a=1, 3$), and $\frac{1}{8}$ ($a=2$), whose sum is $\frac{16}{8} = 2$, so dividing by $d = 4$ gives $2^{-M_2(\ket{\Psi_{4,3}})} = \frac{2}{4} = \frac{1}{2}$, i.e., $M_2(\ket{\Psi_{4,3}}) = 1$ (Figure~\ref{fig:3}(a)).
+
+\textbf{(c)} Let $p \ge 7$ be prime and set $r := p - 3$. Since $p - 3 < p < 2(p - 3)$ for all $p \ge 7$, we have $1 < \frac{p}{p-3} < 2$, so the conditional min-entropy ceiling \cite{Eriksson2026ChannelExclusion} gives $\lfloor p^2 - \frac{p}{p - 3} \rfloor = p^2 - 2$. Suppose for contradiction that a Schmidt-rank-$r$ probe achieves exact $(p^2 - 3)$-antidistinguishability of $\calW_p$. By operator-rank / Weyl--Heisenberg sparsity duality \cite[Theorem~6.1(a)]{Eriksson2026EtfMagic}, there exists a nonzero matrix $M \in M_p(\C)$ with $\rank(M) \le r = p - 3$ and $m := |\supp_{\mathrm{WH}}(M)| \le 3$. However, by \cite[Theorem~6.1(b),(d)]{Eriksson2026EtfMagic} (together with Tao's prime-order uncertainty principle \cite{Tao2005} for affinely collinear triples): $m = 1 \implies \rank(M) = p$; $m = 2 \implies \rank(M) \ge p - 1$; and $m = 3 \implies \rank(M) \ge p - 1$ (affinely non-collinear) or $\rank(M) \ge p - 2$ (affinely collinear). In every case $\rank(M) \ge p - 2 > p - 3 = r$, contradiction. Thus $k_{\max}(p, p - 3) \le p^2 - 4$. Conversely, the palindromic $q$-binomial probe $\ket{\Psi_{p, p-3}}$ \cite[Theorem~6.1(c)]{Eriksson2026EtfMagic} achieves exact exclusion at $k = p(p - 1) + (r - 1) = p^2 - 4$, proving \eqref{eq:prime-minus2-gap}. For $p = 7$, the same $3$-term floor $\rank \ge 5$ rules out $m \le 3$ for both $r = 3$ ($k_{\max}(7, 3) \le 45 < 46$) and $r = 4$ ($k_{\max}(7, 4) = 45 < 47$), while the $2$-term floor $\rank \ge 6$ fixes $k_{\max}(7, 5) = 46 < 47$ and $q$-binomial achievability meets $\lfloor 49 - 7/r \rfloor$ at $r \in \{1, 6, 7\}$ (Figure~\ref{fig:3}(b)).
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_nondivisor_magic_and_prime_minus2_gaps.png}
+  \caption{\textbf{Non-divisor magic necessity, exact $1$-bit law, and prime $-2$ integrality gaps (Theorem~\ref{thm:magic-gaps}).}
+  \emph{(a)} Non-local $2$-R\'enyi stabilizer magic $M_2(\ket{\Psi_{d, r}})$ across $d = 2, \dots, 10$, highlighting the stabilizer collapse $M_2 = 0$ when $r \mid d$, the exact $1$-bit plateau $M_2(\ket{\Psi_{d,2}}) = 1$ for all $d \ge 3$, and mandatory strictly positive magic for $r = d - 1$.
+  \emph{(b)} Prime $p = 7$ Weyl--Heisenberg exclusion staircase versus the conditional min-entropy floor $\lfloor 49 - 7/r \rfloor$, revealing the exact $-2$ integrality gap $k_{\max}(7, 4) = 45 < 47$ (part of the universal $-2$ family $k_{\max}(p, p-3) = p^2 - 4$ for all primes $p \ge 7$).}
+  \label{fig:3}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Summary of exact exclusion cascades, SRG complements, Hoggar stabilizer counts, and non-divisor magic / prime gap results} proved in Theorems~\ref{thm:conway-golay}--\ref{thm:magic-gaps} and certified in exact arithmetic by \texttt{verify\_conway\_golay\_srg.py}.}
+\label{tab:summary}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Structure / channel family & Parameters & Analytical ceiling & Exact result & Complement / witness \\
+\midrule
+Conway $\mathrm{ETF}(276, 23)$ & $\alpha = 1/5$, $t = 2$ & $k_{\mathrm{Sam}} = 176$ & $k_{\max} = 176$ & $\mathrm{HS}(100,22,0,6)$; $4W_{23}{+}W_{4048}$ \\
+Higman--Sims $\mathrm{ETF}(176, 22)$ & $\alpha = 1/5$, $t = 3$ & $k_{\mathrm{Sam}} = 126$ & $k_{\max} = 126$ & $\mathrm{HoSi}(50,7,0,1)$; self-dual $176$ \\
+Unital $\mathrm{ETF}(126, 21)$ & $\alpha = 1/5$, $t = 4$ & $k_{\mathrm{Sam}} = 96$ & $90 \le k_{\max} < 96$ & $175$-POVM; no real $(96,20)$ \\
+Real $(64, 8)$ regular comp. & $\alpha = 1/3$, $t = 1$ & $k_{\mathrm{Sam}} = 28$ & Impossible ($\R$) & Obstruction $\lambda(3, 1) = -2 < 0$ \\
+Hoggar SIC $(64, 8)$ ($\C^8$) & $1{,}080$ stabilizers & $k_{\mathrm{Sam}} = 28$ & $504$ ($z=24$) & $63$ ONBs; $\mathrm{spec}=(4^4,(\frac{8}{3})^3,0)$ \\
+Bipartite probe $r \nmid d$ & $\C^d \otimes \C^d$, $d \ge 3$ & $M_2 = 0 \Rightarrow r \mid d$ & $M_2 > 0$ forced & $M_2(\ket{\Psi_{d,2}}) = 1$ ($\forall d \ge 3$) \\
+$\calW_p$, rank $r = p{-}3$ & Prime $p \ge 7$ & $\lfloor p^2 - \frac{p}{p-3}\rfloor = p^2{-}2$ & $k_{\max} = p^2 - 4$ & Strict $-2$ gap ($\rank \ge p{-}2$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Formal and Computational Verification}
+\label{sec:verification}
+
+All formal and computational artifacts backing Theorems~\ref{thm:conway-golay}--\ref{thm:magic-gaps} (summarized in Table~\ref{tab:summary}) are publicly archived under the MIT license at \href{https://github.com/lluiseriksson/conway-golay-srg-complement-quantum-antidistinguishability}{\small\texttt{github.com/lluiseriksson/\allowbreak conway-golay-srg-complement-\allowbreak quantum-antidistinguishability}}:
+{\emergencystretch=3em
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Standalone zero-import Lean~4.36.0 formalization:} 32 constructive theorems (\texttt{t01}--\texttt{t32}) in {\small\texttt{lean/ConwayGolaySrg\allowbreak Antidistinguishability.lean}}, compiled under {\small\texttt{lean -DwarningAsError=true}} with zero external imports, zero unfinished placeholders, and zero \texttt{Classical.choice} across all 32 \texttt{\#print axioms} audits, certifying the core Golay/Leech arithmetic, universal SRG-complement algebraic identities and $\lambda = -2$ obstruction, Hoggar spectral/combinatorial balances, bipartite stabilizer divisibility, exact $1$-bit $r = 2$ identities, and prime $p \ge 7$ gap inequalities.
+  \item \textbf{AST-audited zero-float exact-$\Q$ verifier:} 16 deterministic checks (\texttt{C01}--\texttt{C16}) in {\small\texttt{verify\_conway\_golay\_srg.py}} using solely pure Python integers and \texttt{fractions.Fraction}, certifying $\calG_{24}$, Conway $\mathrm{ETF}(276, 23)$, all $11{,}178$ minimal-vector hyperplanes, the exact $(4, 1)$ two-orbit $4{,}071$-outcome POVM, $\mathrm{SRG}(100, 22, 0, 6)$, self-dual $\mathrm{ETF}(176, 22)$, $\mathrm{SRG}(50, 7, 0, 1)$, the $175$-outcome $90$-exclusion POVM on $\mathrm{ETF}(126, 21)$, universal SRG parameters, exact $\Q(i)$ Bargmann invariants and all $1{,}080$ stabilizer states on the Hoggar SIC, exact $M_2(\ket{\Psi_{d,2}}) = 1$ ($d = 3, \dots, 15$) and $M_2(\ket{\Psi_{4,3}}) = 1$, and all prime $-2$ gaps for $7 \le p \le 97$.
+  \item \textbf{Adversarial \texttt{pytest} suite:} 34 tests in {\small\texttt{tests/test\_adversarial.py}} independently auditing singular values, spectral multiplicities, $6K_2$/$\overline{K}_6$ complements along $\alpha = \frac{1}{3}$, Hoggar $4$-circuits and random $7$-subset hyperplanes, random non-divisor probes vs divisor stabilizer probes, and $3$-term rank attacks in primes $p \in \{7, 11, 13\}$.
+\end{enumerate}
+}
+
+\section{Open Problems}
+\label{sec:open}
+
+\begin{openproblem}[Exact $k_{\max}(\mathrm{ETF}_{126, 21})$ and Exact Closure of $k_{\max}(\mathrm{Hoggar}_{64, 8})$]
+Theorem~\ref{thm:conway-golay}(d) proves $90 \le k_{\max}(\mathrm{ETF}_{126, 21}) < 96$; does real $\mathrm{ETF}(126, 21)$ achieve $k_{\max} = 90$ sharply (matching the $175$-outcome projected Higman--Sims POVM)? Likewise, Theorem~\ref{thm:hoggar-504}(c) isolates the exact Gaussian-integer sub-ETF equation $Q_T^2 = 27 I_{28} + 6 Q_T$ for the Hoggar SIC; can an analytical or SAT/branch-and-bound obstruction prove $k_{\max}(\mathrm{Hoggar}_{64, 8}) = 24$ unconditionally?
+\end{openproblem}
+
+\begin{openproblem}[Higher Welch Denominators $\alpha = 1/7$ and Complex SRG Complements]
+Along $\alpha = \frac{1}{7}$, Theorem~\ref{thm:srg-complement} predicts integer regular complement parameters $(m, \kappa) \in \{(42, 0), (56, 3), (196, 45), (392, 115), (1176, 423)\}$. Which real or complex ETFs on the $\alpha = \frac{1}{7}$ hyperbola saturate $k_{\mathrm{Sam}}$, and what complex Hermitian-matrix generalization of Theorem~\ref{thm:srg-complement} governs constant-overlap complements of complex ETFs?
+\end{openproblem}
+
+\begin{openproblem}[Sharp Minimum Non-Local Magic $M_2^{\min}(d, r)$ and $m = 4$ Prime Uncertainty]
+Theorem~\ref{thm:magic-gaps}(a)--(b) proves $M_2(\ket{\Psi}) > 0$ for every bipartite pure state of non-divisor Schmidt rank $r \nmid d$, with $M_2(\ket{\Psi_{d,2}}) = 1$ bit for all $d \ge 3$ and $M_2(\ket{\Psi_{d, d-1}}) < 1$ for $d \ge 6$. What is the exact infimum $M_2^{\min}(d, r) := \inf_{\rank(\rho_A) = r} M_2(\ket{\Psi})$ over all pure states of non-divisor Schmidt rank $r \nmid d$? And for prime $p = 7$, does every $4$-term Weyl--Heisenberg combination satisfy $\rank(M) \ge 4$, which would immediately settle $k_{\max}(7, 3) = 44$ (another strict $-2$ gap) and tighten $k_{\max}(7, 2)$?
+\end{openproblem}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
