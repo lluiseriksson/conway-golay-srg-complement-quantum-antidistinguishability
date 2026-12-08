@@ -333,6 +333,18 @@ def run_all_checks() -> Dict[str, object]:
         for j in range(i + 1, 176):
             dual_ips.add(dot_i(ni, N176[j]))
     assert dual_ips == {-16, 16}
+    # Verify R_{O*}(U176) == N176 identically (diagonal sign-flip involution on O*!)
+    o_star = oct_out0[0]
+    R_U176 = set()
+    for u in U176:
+        ru = [-u[k] if o_star[k] else u[k] for k in range(24)]
+        for x in ru:
+            if x != 0:
+                if x < 0:
+                    ru = [-y for y in ru]
+                break
+        R_U176.add(tuple(ru))
+    assert R_U176 == set(N176)
     # Verify exact POVM completeness: 3 * sum n_i n_i^T == 8 * (240 I_24 - 5 v0 v0^T - w0 w0^T) -> 640 P_{S_22}!
     MN176 = outer_sum_i(N176, 24)
     for i in range(24):
@@ -340,7 +352,8 @@ def run_all_checks() -> Dict[str, object]:
             p22_240 = (240 if i == j else 0) - 5 * v0[i] * v0[j] - w0[i] * w0[j]
             assert 3 * MN176[i][j] == 8 * p22_240
     results["C07_self_dual_etf_176_22"] = {
-        "dual_count": 176, "norm2": 80, "off_diag_ips": [-16, 16], "frame_scalar": 640, "exact_k": 126
+        "dual_count": 176, "norm2": 80, "off_diag_ips": [-16, 16], "frame_scalar": 640,
+        "exact_k": 126, "sign_flip_isomorphism_R_Ostar": True
     }
 
     # C08: Exact 50-complement of ETF(126, 21) inside ETF(176, 22) = Hoffman-Singleton SRG(50, 7, 0, 1)
@@ -598,12 +611,36 @@ def run_all_checks() -> Dict[str, object]:
     s4_a3 = s4_a1
     xi_4_3 = (s4_a0 + s4_a1 + s4_a2 + s4_a3) / 16
     assert xi_4_3 == Fraction(1, 2)
+    # Exact (d=6, r=5) q-binomial magic: lam = (1, 3, 4, 3, 1, 0) / 12 -> xi = 83/162 < 1/2? Wait: 83/162 > 1/2 -> M_2 = log_2(162/83) < 1!
+    def exact_dft4_d6(int_vec: Sequence[int], scale_sq: Fraction) -> Fraction:
+        s = 0
+        for j1 in range(6):
+            if int_vec[j1] == 0: continue
+            for j2 in range(6):
+                if int_vec[j2] == 0: continue
+                for j3 in range(6):
+                    if int_vec[j3] == 0: continue
+                    j4 = (j1 + j2 - j3) % 6
+                    if int_vec[j4] == 0: continue
+                    s += int_vec[j1] * int_vec[j2] * int_vec[j3] * int_vec[j4]
+        return 6 * scale_sq * scale_sq * s
+
+    d6_a0 = exact_dft4_d6((1, 3, 4, 3, 1, 0), Fraction(1, 144))
+    d6_a1 = exact_dft4_d6((1, 2, 2, 1, 0, 0), Fraction(3, 144))
+    d6_a2 = exact_dft4_d6((2, 3, 2, 0, 1, 0), Fraction(1, 144))
+    d6_a3 = exact_dft4_d6((1, 1, 0, 1, 1, 0), Fraction(3, 144))
+    xi_6_5 = (d6_a0 + 2 * d6_a1 + 2 * d6_a2 + d6_a3) / 6
+    assert d6_a0 == Fraction(9, 8) and d6_a1 == Fraction(11, 16)
+    assert d6_a2 == Fraction(97, 432) and d6_a3 == Fraction(1, 8)
+    assert xi_6_5 == Fraction(83, 162) and xi_6_5 > Fraction(1, 2)
     # Verify non-divisor Schmidt ranks exist for all d in 3..50 (r = d - 1 never divides d)
     for d in range(3, 51):
         assert d % (d - 1) != 0
     results["C15_nondivisor_magic_and_d4_r3"] = {
         "d4_r3_terms": [str(s4_a0), str(s4_a1), str(s4_a2), str(s4_a3)],
         "d4_r3_xi": str(xi_4_3),
+        "d6_r5_terms": [str(d6_a0), str(d6_a1), str(d6_a2), str(d6_a3)],
+        "d6_r5_xi": str(xi_6_5),
         "non_divisors_verified_up_to_d": 50,
     }
 

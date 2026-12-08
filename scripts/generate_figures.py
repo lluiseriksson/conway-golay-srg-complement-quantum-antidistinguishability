@@ -66,19 +66,19 @@ def fig1_conway_golay_srg_complement_tower() -> None:
     ax1.legend(loc="upper right", frameon=True, framealpha=0.95)
 
     # Panel (b): Universal SRG-Complement Spectrum & Obstruction Map (lambda vs t = q^2 - d)
-    # Plot exact complement degree kappa(q, t) and lambda(q, t) for q = 3 and q = 5!
+    # Plot kappa(q, t) for 1 <= t <= q, and lambda(q, t) strictly for 1 <= t <= q - 1 (where edges exist!)
     t5 = np.array([1, 2, 3, 4, 5])
     k5 = np.array([92, 22, 7, 2, 0])
-    lam5 = np.array([10, 0, 0, 1, 0])
+    lam5 = np.array([10, 0, 0, 1])
     t3 = np.array([1, 2, 3])
     k3 = np.array([7, 1, 0])
-    lam3 = np.array([-2, 0, 0])
+    lam3 = np.array([-2, 0])
 
     ax2.axhline(0.0, color="black", lw=1.0, ls="-", alpha=0.6)
     ax2.plot(t5, k5, "-o", color="#8b1e3f", lw=2.2, ms=7.2, label=r"$q=5$: degree $\kappa(5, t)$")
-    ax2.plot(t5, lam5, "--s", color="#d95f02", lw=1.8, ms=6.2, label=r"$q=5$: common neighbors $\lambda(5, t)$")
+    ax2.plot(t5[:-1], lam5, "--s", color="#d95f02", lw=1.8, ms=6.2, label=r"$q=5$: $\lambda(5, t)$ ($1 \leq t \leq 4$)")
     ax2.plot(t3, k3, "-^", color="#0d4f8b", lw=2.1, ms=7.2, label=r"$q=3$: degree $\kappa(3, t)$")
-    ax2.plot(t3, lam3, ":D", color="#1b9e77", lw=1.9, ms=6.5, label=r"$q=3$: $\lambda(3, t)$ ($\lambda(3,1)=-2 < 0$)")
+    ax2.plot(t3[:-1], lam3, ":D", color="#1b9e77", lw=1.9, ms=6.5, label=r"$q=3$: $\lambda(3, t)$ ($\lambda(3,1)=-2 < 0$)")
 
     ax2.annotate(r"HS $(100,22,0,6)$", xy=(2, 22), xytext=(2.35, 38),
                  arrowprops=dict(arrowstyle="->", color="#8b1e3f", lw=1.0),
@@ -192,7 +192,7 @@ def fig3_nondivisor_magic_and_prime_minus2_gaps() -> None:
     ax1.plot(ds, m2_r2, "-o", color="#0d4f8b", lw=2.3, ms=7.0, label=r"$r = 2$: $M_2(\vert\Psi_{d,2}\rangle) = 1$ for all $d \geq 3$")
     ax1.plot(ds[1:], m2_r3[1:], "-s", color="#8b1e3f", lw=2.0, ms=6.2, label=r"$r = 3$: $M_2(\vert\Psi_{d,3}\rangle)$ ($0$ at $d=3$)")
     ax1.plot(ds, m2_dm1, "-^", color="#1b9e77", lw=2.0, ms=6.4, label=r"$r = d - 1$ (non-divisor for all $d \geq 3$)")
-    ax1.annotate(r"Stabilizer collapse" + "\n" + r"$M_2 = 0$ ($r \mid d$)", xy=(2, 0.0), xytext=(2.8, 0.22),
+    ax1.annotate(r"Stabilizer collapse" + "\n" + r"$M_2 = 0$ at $r = d$", xy=(2, 0.0), xytext=(2.8, 0.22),
                  arrowprops=dict(arrowstyle="->", color="#0d4f8b", lw=1.0),
                  fontsize=8.2, color="#0d4f8b", weight="bold")
     ax1.annotate(r"Exact $1$-bit plateau" + "\n" + r"for every $d \geq 3$", xy=(7, 1.0), xytext=(5.5, 1.13),
